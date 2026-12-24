@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "2bedfd1fc0272a8cf90e2b37665bde8198ab91858ea8ce45e131f28459d74288",
-      "source": {
-        "revision": "303f7a2ada29d303c75c069df550614c734e5746",
-        "path": "README.md",
-        "sha256": "c069c47356bfa5e2d17a7a48e4dfc8695e507b348b0ab92e5ee60e08ba0cce13",
-        "authors": [
-          "Witold Tatkiewicz",
-          "Michael De Vlieger"
-        ],
-        "locator": "OEIS A326406, revision 34, lines 2 to 9, 12, 17 to 42 and 53, printed terms, De Vlieger’s full table of one hundred and fifty antidiagonals, labels and examples",
-        "prior_credit": "Witold Tatkiewicz supplied the seventy-eight printed terms, examples and grid in OEIS A326406. Michael De Vlieger supplied the full table through label 11325, additional illustrations and a Mathematica program."
-      },
       "reading": {
         "en": {
           "statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nThe first six antidiagonals have these labels, shown by rows.\n\n     1  2  6  7 15 16\n     3  5  8 14 17\n     4  9 13 18\n    10 12 19\n    11 20\n    21\n\nFor indices $1$ through $78$ the values in order are\n\n    3, -1, -1, 2, -1, 3, -1, 4, 4, 1, -1, 3, -1,\n    3, 2, 1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2,\n    3, 1, -1, 3, -1, 2, 2, 1, 2, 1, -1, 2, 3,\n    1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2, 3, 2,\n    -1, 2, 1, 0, 1, 2, -1, 3, -1, 2, 2, 1, 2,\n    1, -1, 2, 2, 1, -1, 3, -1, 3, 4, 0, 1, 1\n\nAt $1$ the prime neighbours are $2,3,5$, so $a(1)=3$. Since $2$ is prime, $a(2)=-1$. At $8$ the prime neighbours are $2,5,7,13$, so $a(8)=4$.\n\nThe top left $12\\times12$ square after replacement is shown below. Stars in the source stand for $-1$ and dots for $0$. Neighbours beyond the displayed square still count.\n\n     3 -1  3 -1  2  1  1 -1  2  1  1 -1\n    -1 -1  4  3 -1  3  3  3 -1  2  2  2\n     2  4 -1  3  2 -1 -1  2  1  2 -1  1\n     1  3 -1  3  2  3  3  2  1  1  1  2\n    -1  3  2  2 -1  2  2 -1  2  1  0  1\n     2 -1  1  1  3 -1  3  2 -1  2  1  1\n     1  2  3  2  3 -1  3  2  3 -1  1  0\n     1  2 -1 -1  3  2  2 -1  2  1  2  2\n    -1  2  2  4 -1  2  1  2  3  2  2 -1\n     1  1  0  2 -1  3  1  1 -1 -1  2  3\n     0  1  2  3  3 -1  2  2  3  2  1  1\n     1  2 -1 -1  2  1  2 -1  1  0  0  1\n\nFor every $1\\le n\\le11325$, the value $a(n)$ equals the second entry in row $n$ of Michael De Vlieger’s table linked at line 12 of A326406. These rows cover exactly the first $150$ antidiagonals. Neighbours on later antidiagonals still count. In particular, $a(79)=-1$ and $a(11325)=1$. The full list is included in the target as successive blocks of $75$ characters read from left to right, then top to bottom. Each star denotes $-1$ and each digit denotes its value.",
@@ -36,7 +23,44 @@
           "title": "Tatkiewicz 的素数邻格图与 De Vlieger 的前 11325 项数表",
           "value": "附表给出了前一百五十条反对角线的素数邻格数。图示和例子说明读取顺序以及边界格的处理方法。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first list uses index one at list position zero. The triangle ends at label twenty-one. The square covers rows and columns zero to eleven. Prime neighbours may lie outside either printed diagram. The examples use the three label positions in the triangle. The linked list includes the endpoints 1 and 11325. Each block of 75 entries continues from the preceding block without padding. Stars are minus one and ASCII digits are decoded by subtracting 48. The table uses the original unbounded grid even on the last antidiagonal.",
+        "correspondence": {
+          "conclusion": "The seventy-eight printed terms, all 11325 values in the linked table, the triangle, the square and the three examples agree with the grid rule.",
+          "correspondence": "Coordinates are zero based. Increasing the column on even antidiagonals and the row on odd ones gives the printed labels. The largest coordinate in each finite range is one beyond the centre. The lower inequalities clip each range to immediate neighbours and exclude negative coordinates. The filter omits the centre and tests primality before replacement. A prime centre has value negative one. All other values are cardinalities. The first list uses index one at list position zero. The triangle ends at label twenty-one. The square covers rows and columns zero to eleven. Prime neighbours may lie outside either printed diagram. The examples use the three label positions in the triangle. The linked list includes the endpoints 1 and 11325. Each block of 75 entries continues from the preceding block without padding. Stars are minus one and ASCII digits are decoded by subtracting 48. The table uses the original unbounded grid even on the last antidiagonal.",
+          "definitions": "Rows and columns range over all nonnegative integers. Sequence indices are the original positive labels. Neighbours are tested before any labels are replaced.",
+          "hypotheses": "The printed finite ranges with neighbours on the full nonnegative grid.",
+          "reviewer": "site-review-ij-ZNTn2HEk4Z6NhQ1k5nKJ2TLwW-A0iJOHBchTs18o",
+          "scope": "The first list uses index one at list position zero. The triangle ends at label twenty-one. The square covers rows and columns zero to eleven. Prime neighbours may lie outside either printed diagram. The examples use the three label positions in the triangle. The linked list includes the endpoints 1 and 11325. Each block of 75 entries continues from the preceding block without padding. Stars are minus one and ASCII digits are decoded by subtracting 48. The table uses the original unbounded grid even on the last antidiagonal.",
+          "source_statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nThe first six antidiagonals have these labels, shown by rows.\n\n     1  2  6  7 15 16\n     3  5  8 14 17\n     4  9 13 18\n    10 12 19\n    11 20\n    21\n\nFor indices $1$ through $78$ the values in order are\n\n    3, -1, -1, 2, -1, 3, -1, 4, 4, 1, -1, 3, -1,\n    3, 2, 1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2,\n    3, 1, -1, 3, -1, 2, 2, 1, 2, 1, -1, 2, 3,\n    1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2, 3, 2,\n    -1, 2, 1, 0, 1, 2, -1, 3, -1, 2, 2, 1, 2,\n    1, -1, 2, 2, 1, -1, 3, -1, 3, 4, 0, 1, 1\n\nAt $1$ the prime neighbours are $2,3,5$, so $a(1)=3$. Since $2$ is prime, $a(2)=-1$. At $8$ the prime neighbours are $2,5,7,13$, so $a(8)=4$.\n\nThe top left $12\\times12$ square after replacement is shown below. Stars in the source stand for $-1$ and dots for $0$. Neighbours beyond the displayed square still count.\n\n     3 -1  3 -1  2  1  1 -1  2  1  1 -1\n    -1 -1  4  3 -1  3  3  3 -1  2  2  2\n     2  4 -1  3  2 -1 -1  2  1  2 -1  1\n     1  3 -1  3  2  3  3  2  1  1  1  2\n    -1  3  2  2 -1  2  2 -1  2  1  0  1\n     2 -1  1  1  3 -1  3  2 -1  2  1  1\n     1  2  3  2  3 -1  3  2  3 -1  1  0\n     1  2 -1 -1  3  2  2 -1  2  1  2  2\n    -1  2  2  4 -1  2  1  2  3  2  2 -1\n     1  1  0  2 -1  3  1  1 -1 -1  2  3\n     0  1  2  3  3 -1  2  2  3  2  1  1\n     1  2 -1 -1  2  1  2 -1  1  0  0  1\n\nFor every $1\\le n\\le11325$, the value $a(n)$ equals the second entry in row $n$ of Michael De Vlieger’s table linked at line 12 of A326406. These rows cover exactly the first $150$ antidiagonals. Neighbours on later antidiagonals still count. In particular, $a(79)=-1$ and $a(11325)=1$. The full list is included in the target as successive blocks of $75$ characters read from left to right, then top to bottom. Each star denotes $-1$ and each digit denotes its value."
+        },
+        "dependencies": "Natural number arithmetic, primality, finite sets, integer values and finite lists.",
+        "domains": "Rows and columns range over all nonnegative integers. Sequence indices are the original positive labels. Neighbours are tested before any labels are replaced.",
+        "evidence": {
+          "audit_sha256": "e1d6c1cf35f917b159949af04d3988be70c46b714ffcf6fef9e290c35906e5d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0158de49634a4491ea487f11745fb31dae17559cb8f957f4e2331801466c93ab"
+        },
+        "nonvacuity": "The corner has label one. Its prime neighbours are two, three and five. Label eight already has four prime neighbours.",
+        "preparer": "site-publication-303f7a2ada29d303c75c069df550614c734e5746",
+        "reviewer": "site-review-ij-ZNTn2HEk4Z6NhQ1k5nKJ2TLwW-A0iJOHBchTs18o",
+        "source_sha256": "c069c47356bfa5e2d17a7a48e4dfc8695e507b348b0ab92e5ee60e08ba0cce13",
+        "target_digest": "2bedfd1fc0272a8cf90e2b37665bde8198ab91858ea8ce45e131f28459d74288"
+      },
+      "source": {
+        "authors": [
+          "Witold Tatkiewicz",
+          "Michael De Vlieger"
+        ],
+        "locator": "OEIS A326406, revision 34, lines 2 to 9, 12, 17 to 42 and 53, printed terms, De Vlieger’s full table of one hundred and fifty antidiagonals, labels and examples",
+        "path": "README.md",
+        "prior_credit": "Witold Tatkiewicz supplied the seventy-eight printed terms, examples and grid in OEIS A326406. Michael De Vlieger supplied the full table through label 11325, additional illustrations and a Mathematica program.",
+        "revision": "303f7a2ada29d303c75c069df550614c734e5746",
+        "sha256": "c069c47356bfa5e2d17a7a48e4dfc8695e507b348b0ab92e5ee60e08ba0cce13"
+      },
+      "state": "ready",
+      "target_digest": "2bedfd1fc0272a8cf90e2b37665bde8198ab91858ea8ce45e131f28459d74288"
     }
   }
 }
