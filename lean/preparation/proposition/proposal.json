@@ -1,0 +1,232 @@
+{
+  "clauses": [
+    {
+      "excerpt": "triangular maze",
+      "id": "diagonal",
+      "lean_fragment": "let d := r + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "starting with 1 in the top left corner",
+      "id": "label",
+      "lean_fragment": "d * (d + 1) / 2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1  2  6  7 15 16",
+      "id": "direction",
+      "lean_fragment": "if d % 2 = 0 then c else r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "adjacent grid cells",
+      "id": "upper",
+      "lean_fragment": "(Finset.range (r + 2)).product (Finset.range (c + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "adjacent grid cells",
+      "id": "lower",
+      "lean_fragment": "r ≤ p.1 + 1 ∧ c ≤ p.2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "around it",
+      "id": "distinct",
+      "lean_fragment": "p ≠ (r, c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of primes",
+      "id": "primes",
+      "lean_fragment": "(mazeLabel p.1 p.2).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replace each prime with -1",
+      "id": "prime",
+      "lean_fragment": "if (mazeLabel r c).Prime then -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each nonprime with the number of primes",
+      "id": "count",
+      "lean_fragment": "else ((mazeMines r c).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3,-1,-1,2,-1,3,-1,4,4,1,-1,3,-1,3,2,1,-1,3,-1,3,2,1,-1,2,3,2,3,1,-1,",
+      "id": "dataone",
+      "lean_fragment": "3,-1,-1,2,-1,3,-1,4,4,1,-1,3,-1,3,2,1,-1,3,-1,3,2,1,-1,2,3,2,3,1,-1,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3,-1,2,2,1,2,1,-1,2,3,1,-1,3,-1,3,2,1,-1,2,3,2,3,2,-1,2,1,0,1,2,-1,3,",
+      "id": "datatwo",
+      "lean_fragment": "3,-1,2,2,1,2,1,-1,2,3,1,-1,3,-1,3,2,1,-1,2,3,2,3,2,-1,2,1,0,1,2,-1,3,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-1,2,2,1,2,1,-1,2,2,1,-1,3,-1,3,4,0,1,1",
+      "id": "datathree",
+      "lean_fragment": "-1,2,2,1,2,1,-1,2,2,1,-1,3,-1,3,4,0,1,1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n is replaced by a(n)",
+      "id": "range",
+      "lean_fragment": "1 ≤ n → n ≤ 78",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "original mapping",
+      "id": "order",
+      "lean_fragment": "mazeLabel r c = n ∧ mazeTerms[n - 1]? = some (mazeValue r c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1  2  6  7 15 16",
+      "id": "triangle",
+      "lean_fragment": "(List.range 6).map (fun r => (List.range (6 - r)).map (mazeLabel r)) = mazeTriangle",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2, 3 and 5",
+      "id": "first",
+      "lean_fragment": "mazeAdjacentLabels 0 0 = {2, 3, 5}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(1) = 3",
+      "id": "one",
+      "lean_fragment": "mazeValue 0 0 = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2 is prime, therefore a(2) = -1",
+      "id": "two",
+      "lean_fragment": "(mazeLabel 0 1).Prime ∧ mazeValue 0 1 = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2, 5, 7 and 13",
+      "id": "four",
+      "lean_fragment": "mazeAdjacentLabels 1 2 = {2, 5, 7, 13}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(8) = 4",
+      "id": "eight",
+      "lean_fragment": "mazeValue 1 2 = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replacing n by a(n) in the plane",
+      "id": "square",
+      "lean_fragment": "(List.range 12).map (fun r => (List.range 12).map (mazeValue r)) = mazeSquare",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3  *  3  *  2  1  1  *  2  1  1  *",
+      "id": "stars",
+      "lean_fragment": "[3, -1, 3, -1, 2, 1, 1, -1, 2, 1, 1, -1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1  2  *  *  2  1  2  *  1  .  .  1",
+      "id": "dots",
+      "lean_fragment": "[1, 2, -1, -1, 2, 1, 2, -1, 1, 0, 0, 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "150 antidiagonals",
+      "id": "fullsize",
+      "lean_fragment": "mazeFullTable.length = 11325",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Table of n, a(n) for n = 1..11325",
+      "id": "encoding",
+      "lean_fragment": "row.toList.map fun ch => if ch = '*' then (-1 : ℤ) else (ch.toNat : ℤ) - 48",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n = 1..11325",
+      "id": "fullrange",
+      "lean_fragment": "1 ≤ n → n ≤ 11325",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Michael De Vlieger, <a href=\"/A326406/b326406.txt\">Table of n, a(n) for n = 1..11325</a>",
+      "id": "fullvalues",
+      "lean_fragment": "mazeLabel r c = n ∧ mazeFullTable[n - 1]? = some (mazeValue r c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-303f7a2ada29d303c75c069df550614c734e5746",
+  "reading": {
+    "en": {
+      "contribution": "The table fixes the prime counts on the first one hundred and fifty antidiagonals. The diagrams and examples specify the reading order and the treatment of boundary cells.",
+      "credit": "Witold Tatkiewicz supplied the seventy-eight printed terms, examples and grid in OEIS A326406. Michael De Vlieger supplied the full table through label 11325, additional illustrations and a Mathematica program.",
+      "motivation": "How do the alternating directions and boundary affect the initial prime counts?",
+      "statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nThe first six antidiagonals have these labels, shown by rows.\n\n     1  2  6  7 15 16\n     3  5  8 14 17\n     4  9 13 18\n    10 12 19\n    11 20\n    21\n\nFor indices $1$ through $78$ the values in order are\n\n    3, -1, -1, 2, -1, 3, -1, 4, 4, 1, -1, 3, -1,\n    3, 2, 1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2,\n    3, 1, -1, 3, -1, 2, 2, 1, 2, 1, -1, 2, 3,\n    1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2, 3, 2,\n    -1, 2, 1, 0, 1, 2, -1, 3, -1, 2, 2, 1, 2,\n    1, -1, 2, 2, 1, -1, 3, -1, 3, 4, 0, 1, 1\n\nAt $1$ the prime neighbours are $2,3,5$, so $a(1)=3$. Since $2$ is prime, $a(2)=-1$. At $8$ the prime neighbours are $2,5,7,13$, so $a(8)=4$.\n\nThe top left $12\\times12$ square after replacement is shown below. Stars in the source stand for $-1$ and dots for $0$. Neighbours beyond the displayed square still count.\n\n     3 -1  3 -1  2  1  1 -1  2  1  1 -1\n    -1 -1  4  3 -1  3  3  3 -1  2  2  2\n     2  4 -1  3  2 -1 -1  2  1  2 -1  1\n     1  3 -1  3  2  3  3  2  1  1  1  2\n    -1  3  2  2 -1  2  2 -1  2  1  0  1\n     2 -1  1  1  3 -1  3  2 -1  2  1  1\n     1  2  3  2  3 -1  3  2  3 -1  1  0\n     1  2 -1 -1  3  2  2 -1  2  1  2  2\n    -1  2  2  4 -1  2  1  2  3  2  2 -1\n     1  1  0  2 -1  3  1  1 -1 -1  2  3\n     0  1  2  3  3 -1  2  2  3  2  1  1\n     1  2 -1 -1  2  1  2 -1  1  0  0  1\n\nFor every $1\\le n\\le11325$, the value $a(n)$ equals the second entry in row $n$ of Michael De Vlieger’s table linked at line 12 of A326406. These rows cover exactly the first $150$ antidiagonals. Neighbours on later antidiagonals still count. In particular, $a(79)=-1$ and $a(11325)=1$. The full list is included in the target as successive blocks of $75$ characters read from left to right, then top to bottom. Each star denotes $-1$ and each digit denotes its value.",
+      "title": "Tatkiewicz’s prime neighbour grid and De Vlieger’s table of the first 11325 terms"
+    },
+    "zh": {
+      "contribution": "附表给出了前一百五十条反对角线的素数邻格数。图示和例子说明读取顺序以及边界格的处理方法。",
+      "credit": "Witold Tatkiewicz 在 OEIS A326406 中给出正文的七十八项、示例和网格。Michael De Vlieger 给出了直到编号 11325 的完整附表，另附插图和 Mathematica 程序。",
+      "motivation": "反对角线方向交替和网格边界怎样影响开头各项的素数计数？",
+      "statement": "行号从上往下，列号从左往右，都从 $0$ 开始。对格子 $(r,c)$，令 $d=r+c$，在格中填入\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\n这样，左上角填 $1$，以后沿着反对角线依次填数，每换一条线就反转方向。\n\n若原编号 $n$ 是素数，令 $a(n)=-1$。对其余编号，包括 $1$，令 $a(n)$ 为相邻格中原编号是素数的格数。两个不同的格子只要行号之差和列号之差的绝对值都不超过一就算相邻。斜角也算，只计网格内的邻格。\n\n前六条反对角线的编号逐行列出如下。\n\n     1  2  6  7 15 16\n     3  5  8 14 17\n     4  9 13 18\n    10 12 19\n    11 20\n    21\n\n从下标 $1$ 到 $78$，按顺序得到的数值如下。\n\n    3, -1, -1, 2, -1, 3, -1, 4, 4, 1, -1, 3, -1,\n    3, 2, 1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2,\n    3, 1, -1, 3, -1, 2, 2, 1, 2, 1, -1, 2, 3,\n    1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2, 3, 2,\n    -1, 2, 1, 0, 1, 2, -1, 3, -1, 2, 2, 1, 2,\n    1, -1, 2, 2, 1, -1, 3, -1, 3, 4, 0, 1, 1\n\n编号 $1$ 周围的素数为 $2,3,5$，所以 $a(1)=3$。编号 $2$ 是素数，所以 $a(2)=-1$。编号 $8$ 周围的素数为 $2,5,7,13$，所以 $a(8)=4$。\n\n替换后左上角的 $12\\times12$ 个格子如下。原图的星号记作 $-1$，点记作 $0$。计算时仍要计入图外的相邻格。\n\n     3 -1  3 -1  2  1  1 -1  2  1  1 -1\n    -1 -1  4  3 -1  3  3  3 -1  2  2  2\n     2  4 -1  3  2 -1 -1  2  1  2 -1  1\n     1  3 -1  3  2  3  3  2  1  1  1  2\n    -1  3  2  2 -1  2  2 -1  2  1  0  1\n     2 -1  1  1  3 -1  3  2 -1  2  1  1\n     1  2  3  2  3 -1  3  2  3 -1  1  0\n     1  2 -1 -1  3  2  2 -1  2  1  2  2\n    -1  2  2  4 -1  2  1  2  3  2  2 -1\n     1  1  0  2 -1  3  1  1 -1 -1  2  3\n     0  1  2  3  3 -1  2  2  3  2  1  1\n     1  2 -1 -1  2  1  2 -1  1  0  0  1\n\n对每个 $1\\le n\\le11325$，$a(n)$ 等于 A326406 第十二行所链接的 Michael De Vlieger 附表中第 $n$ 行的第二个数。附表恰好覆盖前 $150$ 条反对角线。计算时仍计入更外侧反对角线上的邻格。特别地，$a(79)=-1$，$a(11325)=1$。命题文件中完整附表每行有 $75$ 个字符，按从左到右、从上到下的顺序读取。星号表示 $-1$，数字表示它本身。",
+      "title": "Tatkiewicz 的素数邻格图与 De Vlieger 的前 11325 项数表"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-195556-F94E-TatkiewiczPrimeGridInitialValues",
+  "review_scope": {
+    "boundary_cases": "The first list uses index one at list position zero. The triangle ends at label twenty-one. The square covers rows and columns zero to eleven. Prime neighbours may lie outside either printed diagram. The examples use the three label positions in the triangle. The linked list includes the endpoints 1 and 11325. Each block of 75 entries continues from the preceding block without padding. Stars are minus one and ASCII digits are decoded by subtracting 48. The table uses the original unbounded grid even on the last antidiagonal.",
+    "correspondence": {
+      "conclusion": "The seventy-eight printed terms, all 11325 values in the linked table, the triangle, the square and the three examples agree with the grid rule.",
+      "correspondence": "Coordinates are zero based. Increasing the column on even antidiagonals and the row on odd ones gives the printed labels. The largest coordinate in each finite range is one beyond the centre. The lower inequalities clip each range to immediate neighbours and exclude negative coordinates. The filter omits the centre and tests primality before replacement. A prime centre has value negative one. All other values are cardinalities. The first list uses index one at list position zero. The triangle ends at label twenty-one. The square covers rows and columns zero to eleven. Prime neighbours may lie outside either printed diagram. The examples use the three label positions in the triangle. The linked list includes the endpoints 1 and 11325. Each block of 75 entries continues from the preceding block without padding. Stars are minus one and ASCII digits are decoded by subtracting 48. The table uses the original unbounded grid even on the last antidiagonal.",
+      "definitions": "Rows and columns range over all nonnegative integers. Sequence indices are the original positive labels. Neighbours are tested before any labels are replaced.",
+      "hypotheses": "The printed finite ranges with neighbours on the full nonnegative grid.",
+      "reviewer": "site-review-ij-ZNTn2HEk4Z6NhQ1k5nKJ2TLwW-A0iJOHBchTs18o",
+      "scope": "The first list uses index one at list position zero. The triangle ends at label twenty-one. The square covers rows and columns zero to eleven. Prime neighbours may lie outside either printed diagram. The examples use the three label positions in the triangle. The linked list includes the endpoints 1 and 11325. Each block of 75 entries continues from the preceding block without padding. Stars are minus one and ASCII digits are decoded by subtracting 48. The table uses the original unbounded grid even on the last antidiagonal.",
+      "source_statement": "Number rows downwards and columns to the right, both starting at $0$. For the cell $(r,c)$ let $d=r+c$. Write the label\n$$L(r,c)=\\frac{d(d+1)}{2}+1+\\begin{cases}c& d\\equiv 0\\pmod 2,\\\\r& d\\equiv 1\\pmod 2.\\end{cases}$$\nThis puts $1$ at the upper left and reverses direction on successive antidiagonals.\n\nFor a prime label $n$, set $a(n)=-1$. For any other label, including $1$, let $a(n)$ count the neighbours whose original labels are prime. Two different cells are neighbours when their row and column numbers each differ by at most one. This includes diagonal neighbours and counts only cells of the grid.\n\nThe first six antidiagonals have these labels, shown by rows.\n\n     1  2  6  7 15 16\n     3  5  8 14 17\n     4  9 13 18\n    10 12 19\n    11 20\n    21\n\nFor indices $1$ through $78$ the values in order are\n\n    3, -1, -1, 2, -1, 3, -1, 4, 4, 1, -1, 3, -1,\n    3, 2, 1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2,\n    3, 1, -1, 3, -1, 2, 2, 1, 2, 1, -1, 2, 3,\n    1, -1, 3, -1, 3, 2, 1, -1, 2, 3, 2, 3, 2,\n    -1, 2, 1, 0, 1, 2, -1, 3, -1, 2, 2, 1, 2,\n    1, -1, 2, 2, 1, -1, 3, -1, 3, 4, 0, 1, 1\n\nAt $1$ the prime neighbours are $2,3,5$, so $a(1)=3$. Since $2$ is prime, $a(2)=-1$. At $8$ the prime neighbours are $2,5,7,13$, so $a(8)=4$.\n\nThe top left $12\\times12$ square after replacement is shown below. Stars in the source stand for $-1$ and dots for $0$. Neighbours beyond the displayed square still count.\n\n     3 -1  3 -1  2  1  1 -1  2  1  1 -1\n    -1 -1  4  3 -1  3  3  3 -1  2  2  2\n     2  4 -1  3  2 -1 -1  2  1  2 -1  1\n     1  3 -1  3  2  3  3  2  1  1  1  2\n    -1  3  2  2 -1  2  2 -1  2  1  0  1\n     2 -1  1  1  3 -1  3  2 -1  2  1  1\n     1  2  3  2  3 -1  3  2  3 -1  1  0\n     1  2 -1 -1  3  2  2 -1  2  1  2  2\n    -1  2  2  4 -1  2  1  2  3  2  2 -1\n     1  1  0  2 -1  3  1  1 -1 -1  2  3\n     0  1  2  3  3 -1  2  2  3  2  1  1\n     1  2 -1 -1  2  1  2 -1  1  0  0  1\n\nFor every $1\\le n\\le11325$, the value $a(n)$ equals the second entry in row $n$ of Michael De Vlieger’s table linked at line 12 of A326406. These rows cover exactly the first $150$ antidiagonals. Neighbours on later antidiagonals still count. In particular, $a(79)=-1$ and $a(11325)=1$. The full list is included in the target as successive blocks of $75$ characters read from left to right, then top to bottom. Each star denotes $-1$ and each digit denotes its value."
+    },
+    "dependencies": "Natural number arithmetic, primality, finite sets, integer values and finite lists.",
+    "domains": "Rows and columns range over all nonnegative integers. Sequence indices are the original positive labels. Neighbours are tested before any labels are replaced.",
+    "nonvacuity": "The corner has label one. Its prime neighbours are two, three and five. Label eight already has four prime neighbours.",
+    "preparer": "site-publication-303f7a2ada29d303c75c069df550614c734e5746",
+    "reviewer": "site-review-ij-ZNTn2HEk4Z6NhQ1k5nKJ2TLwW-A0iJOHBchTs18o",
+    "source_sha256": "c069c47356bfa5e2d17a7a48e4dfc8695e507b348b0ab92e5ee60e08ba0cce13",
+    "target_digest": "2bedfd1fc0272a8cf90e2b37665bde8198ab91858ea8ce45e131f28459d74288"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Witold Tatkiewicz",
+      "Michael De Vlieger"
+    ],
+    "locator": "OEIS A326406, revision 34, lines 2 to 9, 12, 17 to 42 and 53, printed terms, De Vlieger’s full table of one hundred and fifty antidiagonals, labels and examples",
+    "path": "README.md",
+    "prior_credit": "Witold Tatkiewicz supplied the seventy-eight printed terms, examples and grid in OEIS A326406. Michael De Vlieger supplied the full table through label 11325, additional illustrations and a Mathematica program.",
+    "revision": "303f7a2ada29d303c75c069df550614c734e5746",
+    "sha256": "c069c47356bfa5e2d17a7a48e4dfc8695e507b348b0ab92e5ee60e08ba0cce13"
+  },
+  "source_digest": "c069c47356bfa5e2d17a7a48e4dfc8695e507b348b0ab92e5ee60e08ba0cce13",
+  "sources": {
+    "README.md": {
+      "sha256": "c069c47356bfa5e2d17a7a48e4dfc8695e507b348b0ab92e5ee60e08ba0cce13"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Prod\n\ndef mazeLabel (r c : ℕ) : ℕ :=\n  let d := r + c\n  d * (d + 1) / 2 + 1 + (if d % 2 = 0 then c else r)\n\ndef mazeMines (r c : ℕ) : Finset (ℕ × ℕ) :=\n  ((Finset.range (r + 2)).product (Finset.range (c + 2))).filter fun p =>\n    r ≤ p.1 + 1 ∧ c ≤ p.2 + 1 ∧ p ≠ (r, c) ∧ (mazeLabel p.1 p.2).Prime\n\ndef mazeValue (r c : ℕ) : ℤ :=\n  if (mazeLabel r c).Prime then -1 else ((mazeMines r c).card : ℤ)\n\ndef mazeTerms : List ℤ :=\n  [3,-1,-1,2,-1,3,-1,4,4,1,-1,3,-1,3,2,1,-1,3,-1,3,2,1,-1,2,3,2,3,1,-1,3,-1,2,2,1,2,1,-1,2,3,1,-1,3,-1,3,2,1,-1,2,3,2,3,2,-1,2,1,0,1,2,-1,3,-1,2,2,1,2,1,-1,2,2,1,-1,3,-1,3,4,0,1,1]\ndef mazeTriangle : List (List ℕ) :=\n  [[1, 2, 6, 7, 15, 16],\n   [3, 5, 8, 14, 17],\n   [4, 9, 13, 18],\n   [10, 12, 19],\n   [11, 20],\n   [21]]\n\ndef mazeSquare : List (List ℤ) :=\n  [[3, -1, 3, -1, 2, 1, 1, -1, 2, 1, 1, -1],\n   [-1, -1, 4, 3, -1, 3, 3, 3, -1, 2, 2, 2],\n   [2, 4, -1, 3, 2, -1, -1, 2, 1, 2, -1, 1],\n   [1, 3, -1, 3, 2, 3, 3, 2, 1, 1, 1, 2],\n   [-1, 3, 2, 2, -1, 2, 2, -1, 2, 1, 0, 1],\n   [2, -1, 1, 1, 3, -1, 3, 2, -1, 2, 1, 1],\n   [1, 2, 3, 2, 3, -1, 3, 2, 3, -1, 1, 0],\n   [1, 2, -1, -1, 3, 2, 2, -1, 2, 1, 2, 2],\n   [-1, 2, 2, 4, -1, 2, 1, 2, 3, 2, 2, -1],\n   [1, 1, 0, 2, -1, 3, 1, 1, -1, -1, 2, 3],\n   [0, 1, 2, 3, 3, -1, 2, 2, 3, 2, 1, 1],\n   [1, 2, -1, -1, 2, 1, 2, -1, 1, 0, 0, 1]]\n\ndef mazeAdjacentLabels (r c : ℕ) : Finset ℕ :=\n  (mazeMines r c).image fun p => mazeLabel p.1 p.2\n\ndef mazeTableText : List String :=\n  [\"3**2*3*441*3*321*3*321*23231*3*22121*231*3*321*23232*21012*3*22121*221*3*34\",\n   \"011*222*23221*2101111*222*3*321*3*331*3202010012111*221*23221*2*221213111*3\",\n   \"*10012*22022*221*21221*11111*3*221213121*3*221*3*22110100121*23000002013*33\",\n   \"1*3*321*23232*3*101101002*21012*11111*11122*3*22111*111*3*330211221*2113010\",\n   \"111121*211*2*221*2223001101012*11122*211102221*2*211*21221*2102022*22002*22\",\n   \"011*222*23001*2311111*221*1223012*211112111*2*221101122*3*21022*341*21021*2\",\n   \"122011*121*3*211*22221111011*1112111*212*2311011*222*12111*23001111011*2*11\",\n   \"120013011122011*11012*220211231*21111*11111*2*22122*210012111*12122*10002*3\",\n   \"*21121*22011*331*3*32110100121*220100011*4*221*21111*21121*4*22010111012*33\",\n   \"1*11231*1211122*220001111*2101111*210012121*1111112*10122*22001*211*2101023\",\n   \"*22002*121*1022011*101*3202010111111*320011011*11121113001*3*211101221*2*10\",\n   \"1*2*221101121*2211121101001*211*2*211*2123012200001*221*2*221*2102011123002\",\n   \"211011*112*1100111*221212221*2201001*102*12121*23112*1011011212111*221*2311\",\n   \"1*11002*2111001*10021*23011112012*331*21021*3*210200121*3*21012*320100111*3\",\n   \"*211102122*3*10121*21121112001101012*111*2*321*10122*23111*1112111*10011*22\",\n   \"011*220211110122010100111*3*220100231*2122002*210001011*23001*12122*1001012\",\n   \"*33010100001*211*12122*21012*3*21111*21000011002*330011002*2211120012121111\",\n   \"1*2*221*10121*2*33011*101*3*111*10000111011*3*23011*21121322000101000112111\",\n   \"2120011111*21121*10111*2223012*22120100121201111*110112011*2211011100001*22\",\n   \"1*2*321*21111*3201001*221*2*21011*22001101011*230000121*4*211*3*211*11012*2\",\n   \"2110002012*21120111112*2200111*32010122001*10001*211*11122*1101002*112*2111\",\n   \"001*222*2211110123121*221*10021*3*331*32011*2*22012*100100121*2122022200002\",\n   \"200001*11001*221*2*33010011001212011111111*211*3*321101111*21011101111*2*22\",\n   \"1201221*1101002*11001*10012*32122*21001111010011011*11013*231*4*22002200003\",\n   \"*100000121*10120111111*1002011*211100110101001*1122120100002*11001*112*3*22\",\n   \"2*3*101111011*10001111011*11232*22232*21110011120001111*2*211200000101001*2\",\n   \"*210211120100110000131*21111*2101021*10011*331*2*231*2122011*12011*21111211\",\n   \"1*2*331211111*2100001112111*210101112*10001*10121202111*2*211*3*101100002*1\",\n   \"1000102111*3*110001011101011*3*21121*221*2*210211221*3212022*22000001001101\",\n   \"012*32011111000012000002003*221*21221*1222122*101100000100011*2*111*2312111\",\n   \"*110001001213111*2*321*1211011*21121*21111*221*11110111111*3*22111111121100\",\n   \"0001001*11231*2*21111*111*21221*2111011100001*22011*111*3*32011*221*21111*2\",\n   \"1020111131*21111*11222*1100110122011*212*21001*23230011001*2100001*21011*22\",\n   \"1*1211001101010111111211001*32000001120101012*221101012*1222001*101*11002*2\",\n   \"*10121*220111240111220122001*21130111011*3*220011120100011*3200011*111*1011\",\n   \"0001001*1022001201001*221101121*2*102*2211001*21121*21001*221*2*212*12111*2\",\n   \"101111*212*2*32112*210001111*2*320002012*1011122*211*2211011112001*10110011\",\n   \"1*10010022011*2*21011*321*3*230100130011011*2122010000012*111*21231*3202011\",\n   \"*21111*211*11120013000000001*1123111*101200012*22221*21011*2112111*10000012\",\n   \"1*22000100111*2201111101111*112*21001*11221*3*101100000100120012001101221*2\",\n   \"*210211121*1001001*101*1011010002002*211*2123001*23002201011*12001*21020011\",\n   \"001*321*21001*1112011201111111001*111211002*2*210112001100111*1123001101000\",\n   \"023120112012*101*3*10001101002*21121*101*10010102112*10011*2211001*111*2112\",\n   \"012*211100011100020000021*4*211*2*21001100022*320000120111120000110111131*4\",\n   \"*11011*10003*32002*211*23001*3*11001111112*332*11120100002*2*110101001*3*22\",\n   \"0001010111111*3*221100001100001*10001*2323110101011100002*331101110012222*1\",\n   \"000012*102*3*221*2*110012121100121100021*1001012*11012212013*22002*21010023\",\n   \"1*3*111*21011*3*10001*220000011*3*32010011011*210100111*3*320001002*2201001\",\n   \"222001*21112*321*10121*2300012*10121*21112*100001121100001*22110000121*2*21\",\n   \"1*1123000012122*10111*221*1222011*110012122*1011001*22111*10011*21021112002\",\n   \"2020211001*10121*3*110011111*2111011101012*221*10001*21220122120100001*2*33\",\n   \"0101112*2211000101121*111*2*210000111*2211000201011*221*1100112*32010111000\",\n   \"211111*102*12121*3*212*10111*2*21000111001*221*1100121211011111001*11110200\",\n   \"0102111111111*21110002122*2*211*21121*21001*2*21011*120111120111010011011*2\",\n   \"*21011*230111220111011*10011*32110100131*4*21012*32120100011*33110011110100\",\n   \"1*2*212*21001*2123110100001*222*2*10111200011123001*22010111010100001211002\",\n   \"*110100121*10112*3*320100001*3*111201012*2*211100001*12001*3*210100111*2*33\",\n   \"0100111*21221*1012023*21001112000001011112011112012*220100121*3*220100221*1\",\n   \"011002*11021*100000111*10010011111112001*11111*10010112122*10121212111*2*21\",\n   \"010101000000121*10012*222*11111*12121*10001113111101112*3*330100111*1000011\",\n   \"100001*21121*111*3*102*22010112001102111200011*2*11001100121*22011*10001111\",\n   \"0000121*2101012*22011*23002*22011112011100011*220000110100111*3*331*10011*3\",\n   \"*11001*10002*220000111*23221*11000100002*22110001001*11121212011211112*3*21\",\n   \"001*211*11010102000012111*2101111*22000011011211120111001*332*2*111*22011*3\",\n   \"*10120000011*222*1000010111111*22110100011212000011010000021*210000011*2101\",\n   \"1*21120000131*3211000013013*21012*210122121*21000100121*3*211*10001*3202001\",\n   \"*10111*210000121*3*211*1001000122011*21012*22012*212*10011*2*211200002*2*33\",\n   \"0002120001001*21110000001*1000011*11110011011211012*212*10001*11111211002*2\",\n   \"*22012*22001*32001*100011001201231112000002111*10221*1022011100001*111*1013\",\n   \"001*110022011*2101012*21021123011*23020011000012023*211*2*221*1001011111000\",\n   \"0110100001*12110001232*22221*3*210100000101122*22111*11111*2301110112111*10\",\n   \"1111002*1011001100001*111*10120013001211110001010001002*10011*10221*22001*2\",\n   \"112111*10111*222*3*21000000011*22111*222*3*21011*211100000100110000011*3211\",\n   \"1*4*341*32010222110000011*3*231*32010011011*2*21011*221*1011010023000000001\",\n   \"100011*22002*10002*101*2101001*100001001*1111010122121112011112000100001*22\",\n   \"1213111101011*2*22001*212*3*331*2*320001011*1000111111011*21122*332*1122002\",\n   \"*211112111*11121*2211010000001201002*111*2*21001*21110011000011011101120023\",\n   \"001*101*1012011*220100001*10011*21011*2111013*10011*11000012011*211*10221*3\",\n   \"*11022*101*10121*3*230211111*2*120000001112111*11122*2211010123001211002*32\",\n   \"1*10120111002*1001111111002*210101111101110000110001012*22111*1012001101011\",\n   \"200111*222*21110001000002001*1100011*33011*111*22002*1101001200121*33001*11\",\n   \"012*210001012*3*101201121*10000000221*1012012*330000011*4*220111001*2112011\",\n   \"*10011112002*330011111*21110000110011000000001*2*221*3201001*21001*101*2201\",\n   \"001*32011122000001001*100100011*11221*12002*3*10011*210011111*11220002112*3\",\n   \"*221100001*22111*10231*11011*2111122*10121*111101001*22122*2*21001*10121*11\",\n   \"001*210000122*1111111*10111100000122001100001*11011*210112121100110200011*3\",\n   \"*21011112011100001*111*2100011*110011021*21120100000222010011120011001*2112\",\n   \"011*33011101002212002*231*2*210112232*22001*2*10001*212*21000101120002011*1\",\n   \"200111*22000000011*21110200001211001*331111000001122*11001*3*32000111001*21\",\n   \"011*221200002*3*100000011*3*32001*220101111*1111010100002*211*1011121111011\",\n   \"2000001012*2*210100221100012*3*220100111*3*330000011*1012012212001100011*21\",\n   \"1*2*221*1022013*110011110100111*21111*21011*3*22000000002*230000130211111*3\",\n   \"200001*211*12112*10011212000000001212121101111*2*210101001*2*10112*111*1123\",\n   \"1*21121*2111001*10011*112*10230001001*23221*1000111*22110011002*102*2111000\",\n   \"022001*11111201122*211111121*11111100110102221101001*22011*11000000011*2100\",\n   \"2*2*211101110000000100011*3212001*21000000011122011*210000011*21121*1001011\",\n   \"111011*121*4*23011*110022001*1000021*34002*111*10011*2102000001110111000122\",\n   \"1113002*2211000012001*100012122*3*21111201011*100000122*2*210001000112121*2\",\n   \"*21000001011200011*32000001000000001100001*21010012011100001*21112*22000111\",\n   \"0101222*23000001110111121*12122*3*22000022001300001*222*10121*2*210002001*2\",\n   \"100011*220111001*21111*10231*3200002*101*10011*3*330111111*2*21011101002*23\",\n   \"1*10121*21001*3*12011100001*221*1011012200011*10010112001211001*101*10112*2\",\n   \"200000200111211001*212*1012122*11111*101*2111011*111*2211110023002*10001*21\",\n   \"1*1011010111001*22121111001*111*3*21000200000100110111000012012*101*1101111\",\n   \"2220002011100221*21121*22002*11220102011*10110001122*1100120011011*22012*21\",\n   \"1*3*211*21110100130000121*21001*10220111121*1023011*21011*321*10010011001*3\",\n   \"*11010011002*22020000010002010001001101013*320011000001011*3*11111*10110011\",\n   \"1100010001122*2300010011002*22001*110000221*21010111111*10112*2*211*1023001\",\n   \"*210101002*11001*11121*22110102011112001100112*1011000111002*10121*212*1200\",\n   \"111*11001201121*10001111001312001*100000122*3*210011001*2*101*10221*2112111\",\n   \"100010011011*11021*321*1012011112001*101*3*221*1000012200012*11011*10011112\",\n   \"002*10001102011123011113003*100100001*10131*1001001*110111111*2*21001100000\",\n   \"122120122000001002*102*11011*2*21110200002*111*1112001101112*10001*22000012\",\n   \"0113110012001202111200121*21110011111*1000121*11001*111112001*2*211*1012000\",\n   \"112011300002*210100121*2201002*101211120000111*2*321211002*1023001100001*21\",\n   \"1*2*21000001001*21111*110111000100001*32121*3200011*101*1013001*221*32231*1\",\n   \"001021*22002*10002*32010011012*11012*211*10011*10221*3211001*12001100001113\",\n   \"011*222*1100000200111101011*211*10221100221*3*221112001*10011*3*110012001*2\",\n   \"1111100122*2*221*2200120011001112001*22121*32000011000200001101000111001*10\",\n   \"001*321*2211012*110001001*10121212112*22001*2*111100010011121211001100011*3\",\n   \"*22111*101*2*101101110111011*10110000002*3*21022*340000001*1011011*22020001\",\n   \"012222002201012*21000002001*23011*10000001012222011*22021*221*1023000001012\",\n   \"*21011*331*32010111001*2100001*10001*22000211111*322*22001*22111101002*1111\",\n   \"1*21110111121*2*210001000011002*2200110100011201001*101*2*210000112*2111010\",\n   \"0110000002*2311001*222*1100000100001*112*2*10011*211201220011010001111*1112\",\n   \"2*1001000111001*21112*11011*111101112*10111*2*111100122*2*321*2*21011322000\",\n   \"0110200001*3*221*21121*21121*10010022121*10231*1001012211012*120111001*2101\",\n   \"0000121*21111*2100001*101*21130111120022120022010000010111121*2100000111011\",\n   \"*22110100111*10011*112*11012*2*32001100001*32011*33010000111*21000101111211\",\n   \"1*2*210000121*1023121*100000110101111201112*3*32000112002*21001*222*11001*1\",\n   \"1000102000000111*3*10111200011*21121*111*21000101221*1000012*32001*32010001\",\n   \"001*212*21002*21110000111*10111*3*21000100011*21010001013*331*1022020001011\",\n   \"*22001*230122000000111*32011*4*210000121*1011001*21002212021112001*12002*22\",\n   \"0100000111120100110000120111011*3*100013121101000101000100122*2*21000101121\",\n   \"3001112002*11111*2*110111001*10121200001*3*21111*211*1100001*11121100011100\",\n   \"1100111*10112*3*111101111*2101111*211*22232*1200121*101*10010001011*2111010\",\n   \"0111101111*12121100001*2300110001001111121*102*10121*10121*2111001*212*3*10\",\n   \"0001110000001*22120000011*2*210100011*2101002*340111001*2*211*10121*1012012\",\n   \"212011*10010001012*210100020111220100011*1011021*22001100000011001113011123\",\n   \"1*3*211*2101010111000222012*211*2*222*1100010000001*111211111*11110000011*2\",\n   \"*10110111012*210000110011001*2*210100121200230111110002002*2300111*22110012\",\n   \"0111111100001*1101012*101*22221*11122*1111000101002*101*2200001*21120101001\",\n   \"*10011*22001*211*1011111100010111121*111*22110001000000002*3*21110112001*21\",\n   \"001*211*21001*2100010001022*33000001011100012*220111121*1011011*120100121*3\",\n   \"200011111001100011113021100001*21012*100000001*21121*21111*2*22013*21000023\",\n   \"0101112*10001*3*21121112011*32011*210001000012110111000001112*2*220002001*1\",\n   \"101001*221201001111111*11111*1211122*11001*211100011*2211000001000112000211\",\n   \"1*1211001200001100001*111212001*2*210011121*2*21110111111*111*10111*2211011\",\n   \"100110011012*212*2*10010001001*11000111000211011*210012011*2*221101002*2*21\",\n   \"1*2124001102021111011*100211110111001*2101001100010011001112012*211*1002011\",\n   \"*21011*321*10110022011*10021*2122021*10021112002*22001100001*10011*111*2111\"]\n\ndef mazeFullTable : List ℤ :=\n  mazeTableText.flatMap fun row =>\n    row.toList.map fun ch => if ch = '*' then (-1 : ℤ) else (ch.toNat : ℤ) - 48\n\ndef wishpool_target_prop : Prop :=\n  mazeFullTable.length = 11325 ∧\n  (∀ n : ℕ, 1 ≤ n → n ≤ 11325 → ∃ r c : ℕ,\n    mazeLabel r c = n ∧ mazeFullTable[n - 1]? = some (mazeValue r c)) ∧\n  (∀ n : ℕ, 1 ≤ n → n ≤ 78 → ∃ r c : ℕ,\n    mazeLabel r c = n ∧ mazeTerms[n - 1]? = some (mazeValue r c)) ∧\n  (List.range 6).map (fun r => (List.range (6 - r)).map (mazeLabel r)) = mazeTriangle ∧\n  (List.range 12).map (fun r => (List.range 12).map (mazeValue r)) = mazeSquare ∧\n  mazeAdjacentLabels 0 0 = {2, 3, 5} ∧ mazeValue 0 0 = 3 ∧\n  (mazeLabel 0 1).Prime ∧ mazeValue 0 1 = -1 ∧\n  mazeAdjacentLabels 1 2 = {2, 5, 7, 13} ∧ mazeValue 1 2 = 4\n",
+    "state": "preparing",
+    "target_digest": "2bedfd1fc0272a8cf90e2b37665bde8198ab91858ea8ce45e131f28459d74288"
+  },
+  "target_id": "proposition"
+}
